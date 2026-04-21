@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blender Master Wiki — Енциклопедія 3D Моделювання</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <header>
+        <h1 id="main-title">Blender Master Wiki</h1>
+        <p>
+            Найповніший посібник з 3D моделювання: від першого куба до фотореалістичного рендеру
+        </p>
+    </header>
+
+    <div class="search-container">
+        <input type="text" id="wikiSearch" class="search-input" placeholder="Шукати по вікі (наприклад: 'Topology' або 'G')..." onkeyup="searchWiki()" />
+    </div>
+
+    <nav class="tabs">
+        <button class="tab-btn active" onclick="openTab(event, 'intro')">
+        Основи & Теорія
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'shortcuts')">
+        Ультра-Шпаргалка
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'modeling')">
+        Техніки Моделювання
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'materials')">
+        Матеріали & Світло
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'pipeline')">
+        Професійний Pipeline
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'addons')">
+        Екосистема Аддонів
+      </button>
+        <button class="tab-btn" onclick="openTab(event, 'tips')">
+        Майстер-клас & Ресурси
+      </button>
+    </nav>
+
+    <div id="intro" class="tab-content active">
+        <section>
+            <h2 class="section-title">Глибоке занурення в Blender</h2>
+            <p class="lead">
+                Blender — це не просто програма, це ціла студія в одному пакеті. Він використовує гібридний підхід до створення графіки.
+            </p>
+
+            <div class="grid-container">
+                <div class="card">
+                    <h3>Фундаментальні концепції</h3>
+                    <ul>
+                        <li>
+                            <strong class="accent">Вершини, Ребра, Грані:</strong> Базові одиниці будь-якої 3D моделі.
+                        </li>
+                        <li>
+                            <strong class="accent">Топологія:</strong> Структура сітки. Правильна топологія забезпечує плавність.
+                        </li>
+                        <li>
+                            <strong class="accent">Полігональний бюджет:</strong>
+                            <em class="tag">Low-poly</em> для ігор,
+                            <em class="tag">High-poly</em> — для кіно.
+                        </li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Рендеринг: Eevee vs Cycles</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Характеристика</th>
+                                    <th>Eevee (Real-time)</th>
+                                    <th>Cycles (Ray-tracing)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Швидкість</strong></td>
+                                    <td>Миттєво</td>
+                                    <td>Повільно</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Реалістичність</strong></td>
+                                    <td>Середня</td>
+                                    <td>Максимальна</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Світло</strong></td>
+                                    <td>Спрощене</td>
+                                    <td>Фізично точне</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Використання</strong></td>
+                                    <td>Прев'ю</td>
+                                    <td>Фінальні кадри</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="shortcuts" class="tab-content">
+        <section>
+            <h2>Повна карта гарячих клавіш</h2>
+
+            <h3>Глобальна навігація</h3>
+            <table>
+                <tr>
+                    <th>Дія</th>
+                    <th>Клавіша</th>
+                    <th>Деталі</th>
+                </tr>
+                <tr>
+                    <td>Переміщення об'єкта</td>
+                    <td><kbd>G</kbd></td>
+                    <td>Додайте <kbd>X</kbd>, <kbd>Y</kbd> або <kbd>Z</kbd> для обмеження по осі</td>
+                </tr>
+                <tr>
+                    <td>Обертання</td>
+                    <td><kbd>R</kbd></td>
+                    <td><kbd>R</kbd> двічі — вільне обертання (Trackball)</td>
+                </tr>
+                <tr>
+                    <td>Масштабування</td>
+                    <td><kbd>S</kbd></td>
+                    <td><kbd>S</kbd> + <kbd>0</kbd> — сплющує об'єкт у площину</td>
+                </tr>
+                <tr>
+                    <td>Центрування</td>
+                    <td><kbd>.</kbd> (Numpad)</td>
+                    <td>Швидкий фокус на вибраному об'єкті</td>
+                </tr>
+                <tr>
+                    <td>Вибір усього</td>
+                    <td><kbd>A</kbd></td>
+                    <td>Двічі <kbd>A</kbd> знімає виділення (в нових версіях)</td>
+                </tr>
+                <tr>
+                    <td>Приховування</td>
+                    <td><kbd>H</kbd></td>
+                    <td>Приховує вибране. <kbd>Alt + H</kbd> — повернути все</td>
+                </tr>
+                <tr>
+                    <td>Ізоляція</td>
+                    <td><kbd>/</kbd></td>
+                    <td>Приховує все, крім вибраного об'єкта (Local View)</td>
+                </tr>
+                <tr>
+                    <td>Додавання об'єкта</td>
+                    <td><kbd>Shift + A</kbd></td>
+                    <td>Головне меню створення мешів, світла, камер</td>
+                </tr>
+            </table>
+
+            <h3>Просунутий Edit Mode</h3>
+            <table>
+                <tr>
+                    <th>Дія</th>
+                    <th>Клавіша</th>
+                    <th>Ефект</th>
+                </tr>
+                <tr>
+                    <td>Екструзія</td>
+                    <td><kbd>E</kbd></td>
+                    <td>Створює нову геометрію вздовж нормалі</td>
+                </tr>
+                <tr>
+                    <td>Врізання (Loop Cut)</td>
+                    <td><kbd>Ctrl + R</kbd></td>
+                    <td>Додає кільцеве ребро (коліщатком змінюйте кількість)</td>
+                </tr>
+                <tr>
+                    <td>Фаска (Bevel)</td>
+                    <td><kbd>Ctrl + B</kbd></td>
+                    <td>Заокруглює гострі кути</td>
+                </tr>
+                <tr>
+                    <td>Створення грані</td>
+                    <td><kbd>F</kbd></td>
+                    <td>Заповнює порожнечу між вершинами/ребрами</td>
+                </tr>
+                <tr>
+                    <td>Об'єднання (Merge)</td>
+                    <td><kbd>M</kbd></td>
+                    <td>At Center, At Last або по відстані</td>
+                </tr>
+                <tr>
+                    <td>Слайд ребра</td>
+                    <td><kbd>G + G</kbd></td>
+                    <td>Рухає ребро вздовж сусідньої грані</td>
+                </tr>
+            </table>
+
+            <h3>Керування виглядом (Viewport)</h3>
+            <table>
+                <tr>
+                    <th>Вигляд</th>
+                    <th>Клавіша</th>
+                    <th>Опис</th>
+                </tr>
+                <tr>
+                    <td>Спереду</td>
+                    <td><kbd>Numpad 1</kbd></td>
+                    <td>Вигляд по осі Y</td>
+                </tr>
+                <tr>
+                    <td>Збоку</td>
+                    <td><kbd>Numpad 3</kbd></td>
+                    <td>Вигляд по осі X</td>
+                </tr>
+                <tr>
+                    <td>Зверху</td>
+                    <td><kbd>Numpad 7</kbd></td>
+                    <td>Вигляд по осі Z</td>
+                </tr>
+                <tr>
+                    <td>Перспектива</td>
+                    <td><kbd>Numpad 5</kbd></td>
+                    <td>Перемикання Orthographic / Perspective</td>
+                </tr>
+            </table>
+        </section>
+    </div>
+
+    <div id="modeling" class="tab-content">
+        <section>
+            <h2>Техніки Моделювання</h2>
+
+            <h3>1. Hard Surface (Жорсткі форми)</h3>
+            <p>
+                Використовується для техніки, архітектури, зброї. Основний фокус — ідеальні лінії, чіткі фаски та правильний розподіл ребер.
+            </p>
+            <ul>
+                <li>
+                    <strong>Boolean Workflow:</strong> Використання об'єктів для вирізання дірок або додавання об'ємів. Рекомендується використовувати аддони <em>HardOps</em> або <em>Boxcutter</em> для цього процесу.
+                </li>
+                <li>
+                    <strong>Bevel Modifier:</strong> Додає реалізму, оскільки в реальному світі не існує ідеально гострих кутів (90°). Використовуйте "Limit Method: Angle" для автоматизації фасок.
+                </li>
+                <li>
+                    <strong>Subdivision Surface:</strong> Перетворює низькополігональну модель на гладку. Потребує "підтримки" ребрами (Support Loops) або використання <em>Crease</em> (<kbd>Shift + E</kbd>), щоб зберегти гостроту кутів.
+                </li>
+                <li>
+                    <strong>Weighted Normals:</strong> Модифікатор, що виправляє відображення світла на плоских поверхнях після підрозділу, прибираючи небажані тіні.
+                </li>
+            </ul>
+
+            <h3>2. Organic Modeling & Sculpting (Органіка)</h3>
+            <p>
+                Створення людей, тварин, монстрів. Схоже на роботу з цифровою глиною, де форма створюється інтуїтивно.
+            </p>
+            <ul>
+                <li>
+                    <strong>DynTopo:</strong> Динамічно змінює кількість полігонів там, де ви малюєте пензлем. Ідеально для швидкого концепту та пошуку форми.
+                </li>
+                <li>
+                    <strong>Remeshing:</strong> Перебудова сітки для рівномірного розподілу полігонів. Використовуйте <kbd>Ctrl + R</kbd> у режимі скульпта для швидкого перерахунку сітки.
+                </li>
+                <li>
+                    <strong>Dyntopo vs Multires:</strong> DynTopo для грубих форм, Multires для мікро-пор, зморшок та фінальної деталізації.
+                </li>
+                <li>
+                    <strong>Voxel Remesh:</strong> Створення рівномірної сітки на основі вокселів, що дозволяє легко об'єднувати різні частини моделі в одну цілісну масу.
+                </li>
+            </ul>
+
+            <h3>3. Procedural Modeling (Geometry Nodes)</h3>
+            <p>
+                Новий стандарт Blender. Створення об'єктів за допомогою логічних вузлів, що дозволяє створювати складні структури без ручного моделювання.
+            </p>
+            <ul>
+                <li>
+                    <strong>Інстансинг:</strong> Розміщення тисяч об'єктів (наприклад, трави, каміння) за допомогою вузла <em>Instance on Points</em>, що не навантажує систему.
+                </li>
+                <li>
+                    <strong>Генеративність:</strong> Можливість створити систему, де зміна одного параметра (наприклад, висоти) автоматично змінює кількість вікон у будівлі.
+                </li>
+                <li>
+                    <strong>Fields & Simulation:</strong> Використання полів для створення динамічних ефектів та простих симуляцій (наприклад, ріст рослин) безпосередньо в Geometry Nodes.
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="materials" class="tab-content">
+        <section>
+            <h2>Матеріали, Текстури та Світло</h2>
+
+            <h3>PBR Material (Physically Based Rendering)</h3>
+            <p>Стандарт створення реалістичних матеріалів, що імітує фізичну взаємодію світла з поверхнею. Основні карти:</p>
+            <ul>
+                <li><strong>Albedo / Base Color:</strong> Чистий колір поверхні без будь-яких тіней або відблисків.</li>
+                <li>
+                    <strong>Roughness (Шорсткість):</strong> Визначає, наскільки поверхня матова (біле) або дзеркальна (чорне). Впливає на розмиття відблисків.
+                </li>
+                <li>
+                    <strong>Metallic:</strong> Визначає, чи є матеріал металом (біле) чи діелектриком (чорне). Метали мають відображення кольору самого металу.
+                </li>
+                <li>
+                    <strong>Normal Map:</strong> Імітує дрібний рельєф (пори, подряпини) шляхом зміни напрямку нормалей, не змінюючи реальну геометрію.
+                </li>
+                <li>
+                    <strong>Ambient Occlusion (AO):</strong> Карта, що додає м'які тіні в заглибленнях, де світло поглинається.
+                </li>
+            </ul>
+
+            <h3>Робота з Node Editor (Вузли)</h3>
+            <p>
+                Матеріали в Blender будуються як схема. Основний вузол —
+                <strong>Principled BSDF</strong>, який об'єднує всі PBR параметри в одному місці.
+            </p>
+            <ul>
+                <li>
+                    <strong>Mix Shader:</strong> Дозволяє змішувати два різних матеріали за допомогою маски (чорно-білого зображення).
+                </li>
+                <li>
+                    <strong>Color Ramp:</strong> Потужний інструмент для перетворення значень (наприклад, висоти) на кольорові градієнти.
+                </li>
+                <li>
+                    <strong>Texture Coordinate:</strong> Визначає, як текстура "лягає" на модель. <em>UV</em> — розгортка, <em>Generated</em> — по об'єкту, <em>Object</em> — за координатами.
+                </li>
+                <li>
+                    <strong>Bump Node:</strong> Простіша альтернатива Normal Map, що створює рельєф на основі чорно-білих масок.
+                </li>
+            </ul>
+
+            <h3>Світловий дизайн та Рендер</h3>
+            <ul>
+                <li>
+                    <strong>Three-Point Lighting:</strong> Класична схема (Key Light — основне, Fill Light — заповнення тіней, Back Light — контурне світло для відокремлення від фону).
+                </li>
+                <li>
+                    <strong>HDRI (High Dynamic Range Imaging):</strong> Використання 32-бітних панорамних фото для створення природного освітлення та ідеальних відображень.
+                </li>
+                <li>
+                    <strong>Volumetrics:</strong> Створення туману, диму або променів світла (God rays) за допомогою вузла <em>Volume Scatter</em> або <em>Principled Volume</em>.
+                </li>
+                <li>
+                    <strong>Global Illumination:</strong> Розрахунок того, як світло відбивається від одних поверхонь на інші (найкраще працює в Cycles).
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="pipeline" class="tab-content">
+        <section>
+            <h2>Професійний Pipeline (Процес розробки)</h2>
+            <p>Це стандартний шлях створення моделі для геймдеву або кіно:</p>
+
+            <ol>
+                <li>
+                    <strong>Conceptualization:</strong> Пошук референсів на Pinterest/ArtStation. Створення мудборду для визначення стилю та кольорів.
+                </li>
+                <li>
+                    <strong>Blockout (Greyboxing):</strong> Створення дуже простих форм (куби, сфери) для визначення масштабу, пропорцій та композиції сцени.
+                </li>
+                <li>
+                    <strong>High Poly Modeling:</strong> Створення максимально детальної моделі (мільйони полігонів) через скульптинг або SubD. Тут створюються всі мікродеталі.
+                </li>
+                <li>
+                    <strong>Retopology:</strong> "Огортання" High Poly моделі чистою Low Poly сіткою з правильними квадами. Це критично для коректної анімації та оптимізації.
+                </li>
+                <li>
+                    <strong>Baking (Запікання):</strong> Перенесення деталей (нормалей, AO, кольорів) з High Poly на Low Poly. Це створює ілюзію деталізації при низькій кількості полігонів.
+                </li>
+                <li>
+                    <strong>UV Unwrapping:</strong> Розрізання моделі на шматки (seams) та розкладка їх на площині. Чим менше розтягування (stretch), тим краще.
+                </li>
+                <li>
+                    <strong>Texturing:</strong> Малювання текстур. Використання процедурних карт або ручного розмальовування в Blender або Substance Painter.
+                </li>
+                <li>
+                    <strong>Rigging & Animation:</strong> Створення кістяка (Skeletal Mesh), налаштування вагів (Weight Painting) та створення ключових кадрів анімації.
+                </li>
+                <li>
+                    <strong>Lighting & Render:</strong> Фінальна постановка світла, налаштування камери та обчислення кадру (Samping) для отримання фінального зображення.
+                </li>
+            </ol>
+        </section>
+    </div>
+
+    <div id="addons" class="tab-content">
+        <section>
+            <h2 class="section-title">Екосистема Аддонів</h2>
+
+            <h3>Must-Have (Вбудовані)</h3>
+            <div class="card-grid">
+                <div class="addon-card">
+                    <div class="addon-header">Node Wrangler</div>
+                    <p>
+                        Швидкі зв'язки вузлів. Без нього робота з матеріалами стає в 10 разів повільнішою.
+                    </p>
+                </div>
+                <div class="addon-card">
+                    <div class="addon-header">LoopTools</div>
+                    <p>
+                        Геометричні операції. Створення ідеальних кіл, вирівнювання вершин.
+                    </p>
+                </div>
+                <div class="addon-card">
+                    <div class="addon-header">Auto Mirror</div>
+                    <p>Авто-симетрія. Швидке створення дзеркальної копії.</p>
+                </div>
+                <div class="addon-card">
+                    <div class="addon-header">Rigify</div>
+                    <p>Готові скелети. Створення людського скелета за 1 хвилину.</p>
+                </div>
+            </div>
+
+            <h3>Професійні (Зовнішні)</h3>
+            <ul class="pro-list">
+                <li>
+                    <strong class="accent">Hard Ops / Boxcutter:</strong> Найкращий набір для створення техніки та sci-fi об'єктів.
+                </li>
+                <li>
+                    <strong class="accent">Botaniq / Scatter:</strong> Створення реалістичних лісів, трав та квітів.
+                </li>
+                <li>
+                    <strong class="accent">QuadRemesher:</strong> Автоматично перетворює скульптинг-меш у ідеальну топологію.
+                </li>
+                <li>
+                    <strong class="accent">Kitbash:</strong> Використання бібліотек готових деталей.
+                </li>
+            </ul>
+        </section>
+    </div>
+
+    <div id="tips" class="tab-content">
+        <section>
+            <h2 class="section-title">Майстер-клас: Поради та Ресурси</h2>
+
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-icon">🚫</div>
+                    <h4>Уникайте N-gons</h4>
+                    <p>
+                        Полігони з більше ніж 4 вершинами створюють артефакти при рендері.
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">📏</div>
+                    <h4>Масштаб має значення</h4>
+                    <p>
+                        Завжди перевіряйте розміри об'єктів (Apply Scale
+                        <kbd>Ctrl + A</kbd>).
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">📁</div>
+                    <h4>Організація сцени</h4>
+                    <p>
+                        Використовуйте <em class="tag">Collections</em>, щоб не заплутатися в об'єктах.
+                    </p>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-icon">💾</div>
+                    <h4>Постійний Save</h4>
+                    <p>Використовуйте <kbd>Ctrl + S</kbd> щохвилини.</p>
+                </div>
+            </div>
+
+            <h3>Де вчитися:</h3>
+            <ul class="resource-list">
+                <li>
+                    <strong class="accent">Blender Guru:</strong> Ідеальний старт (курси з пончиком).
+                </li>
+                <li>
+                    <strong class="accent">CG Cookie:</strong> Професійний підхід до навчання.
+                </li>
+                <li>
+                    <strong class="accent">Grant Abbitt:</strong> Найкращі уроки з Low-poly.
+                </li>
+                <li>
+                    <strong class="accent">Ian Hubert:</strong> Майстер "лінивого" моделювання.
+                </li>
+            </ul>
+
+            <h3>Корисні сайти:</h3>
+            <div class="links-grid">
+                <a href="https://polyhaven.com" target="_blank" class="site-link">Poly Haven</a
+          >
+          <a
+            href="https://quixel.com/megascans"
+            target="_blank"
+            class="site-link"
+            >Quixel Megascans</a
+          >
+          <a href="https://artstation.com" target="_blank" class="site-link"
+            >ArtStation</a
+          >
+        </div>
+      </section>
+    </div>
+
+    <div class="footer">
+      <p>
+        &copy; 2026 Blender Master Wiki. Створено для майбутніх віртуозів 3D.
+      </p>
+    </div>
+
+    <button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+      ↑
+    </button>
+
+    <script>
+      function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+          tabcontent[i].classList.remove("active");
+        }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+          tablinks[i].classList.remove("active");
+        }
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+      }
+
+      function searchWiki() {
+        let input = document.getElementById("wikiSearch").value.toLowerCase();
+        let sections = document.querySelectorAll("section");
+        let tabs = document.querySelectorAll(".tab-content");
+        let buttons = document.querySelectorAll(".tab-btn");
+
+        if (input.length > 0) {
+          // Show all tabs but only specific sections
+          tabs.forEach((tab) => {
+            tab.classList.add("active");
+            tab.style.display = "block";
+          });
+          buttons.forEach((btn) => btn.classList.remove("active"));
+
+          sections.forEach((section) => {
+            let text = section.textContent.toLowerCase();
+            section.style.display = text.includes(input) ? "block" : "none";
+            section.style.opacity = text.includes(input) ? "1" : "0";
+          });
+        } else {
+          // Restore original tab state
+          tabs.forEach((tab) => {
+            tab.classList.remove("active");
+            tab.style.display = "";
+          });
+          buttons.forEach((btn) => btn.classList.remove("active"));
+
+          document.getElementById("intro").classList.add("active");
+          document.querySelector(".tab-btn").classList.add("active");
+
+          sections.forEach((section) => {
+            section.style.display = "";
+            section.style.opacity = "";
+          });
+        }
+      }
+
+      function scrollToTop() {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.onscroll = function () {
+        let btn = document.getElementById("backToTop");
+        if (
+          document.body.scrollTop > 300 ||
+          document.documentElement.scrollTop > 300
+        ) {
+          btn.style.display = "block";
+        } else {
+          btn.style.display = "none";
+        }
+      };
+    </script>
+  </body>
+</html>
